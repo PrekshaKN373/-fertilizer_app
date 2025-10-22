@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Fertilizer Recommendation — FertiGuide{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg p-4 rounded-4">
+        <h3 class="mb-4 text-center text-success fw-bold">🌾 Soil Test — Fertilizer Recommendation</h3>
+
+        {% if form.errors %}
+          <div class="alert alert-danger">
+            <ul>
+              {% for field in form %}
+                {% for error in field.errors %}
+                  <li>{{ field.label }}: {{ error }}</li>
+                {% endfor %}
+              {% endfor %}
+              {% for error in form.non_field_errors %}
+                <li>{{ error }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              {{ form.crop.label_tag }} {{ form.crop }}
+            </div>
+            <div class="col-md-6 mb-3">
+              {{ form.location.label_tag }} {{ form.location }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.nitrogen.label_tag }} {{ form.nitrogen }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.phosphorus.label_tag }} {{ form.phosphorus }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.potassium.label_tag }} {{ form.potassium }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.ph.label_tag }} {{ form.ph }}
+            </div>
+            <div class="col-md-4 mb-3">
+              {{ form.moisture.label_tag }} {{ form.moisture }}
+            </div>
+          </div>
+
+          <div class="d-grid mt-3">
+            <button type="submit" class="btn btn-success btn-lg fw-semibold">Get Recommendation</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Success | FertiGuide{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+  <h1 class="text-success fw-bold">✅ Payment Successful!</h1>
+  <p class="lead mt-3">Thank you for shopping with us 🌾</p>
+  <a href="{% url 'shop:category_products' 'seeds' %}" class="btn btn-outline-success mt-4">Continue Shopping</a>
+</div>
+{% endblock %}

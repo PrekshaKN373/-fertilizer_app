@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Results — Fertilizer Recommendation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4 rounded-4">
+    <h3 class="text-success fw-bold mb-3">🌱 Fertilizer Recommendation Results</h3>
+
+    {% if result %}
+      <h5 class="text-primary mb-3">
+        Recommendations{% if result.crop %} for {{ result.crop|title }}{% endif %}
+      </h5>
+      <ul class="list-group list-group-flush">
+        {% for r in result.recommendations %}
+          <li class="list-group-item">{{ r|safe }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No recommendations available.</p>
+    {% endif %}
+
+    <div class="mt-4">
+      <a href="{% url 'recommendation' %}" class="btn btn-outline-success">🔙 Back to Form</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
